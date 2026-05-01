@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Atomic+Age&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Momo+Signature&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+.hero {
+  height: 100vh;
+  background-image: url('/images/front.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  
+}
+
+.fire-reveal {
+  background-position: 40% 7% !important;
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/back.png');
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  --tx: calc(var(--x) - 24px);
+  --ty: calc(var(--y) - 18px);
+
+  mask-image:
+    radial-gradient(circle 200px at var(--x) var(--y),
+      transparent 60%,
+      rgba(255, 255, 255, 1) 65%,
+      transparent 75%),
+    radial-gradient(circle 250px at calc(var(--x) + 40px) calc(var(--y) - 30px),
+      transparent 60%,
+      rgba(255, 255, 255, 0.7) 65%,
+      transparent 75%),
+    radial-gradient(circle 180px at calc(var(--x) - 40px) calc(var(--y) + 25px),
+      transparent 60%,
+      rgba(255, 255, 255, 0.5) 65%,
+      transparent 75%);
+  -webkit-mask-image:
+    radial-gradient(circle 300px at var(--x) var(--y),
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.6) 40%,
+      transparent 70%),
+    radial-gradient(circle 250px at calc(var(--x) + 50px) calc(var(--y) - 40px),
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.4) 40%,
+      transparent 70%),
+    radial-gradient(circle 180px at calc(var(--x) - 50px) calc(var(--y) + 30px),
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.3) 40%,
+      transparent 70%);
+
+  animation: pulseBlob 3s ease-in-out infinite;
+}
+
+.fire-reveal.active {
+  opacity: 1;
+}
+
+@keyframes pulseBlob {
+
+  0%,
+  100% {
+    filter: blur(0px);
+  }
+
+  50% {
+    filter: blur(0px);
+  }
+}
+
+.left {
+  font-family: "Atomic Age", cursive;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  top: 320px;
+}
+.fire-reveal{
+  z-index: 1;
+}
+
+.st-title{
+  color: #000000;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+.st-title span{
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  opacity: 0.9;
+  color: #fff;
+}
+
+.right {
+  font-family: "Atomic Age", cursive;
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  z-index: 2;
+}
+.des{
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  color: #000000;
+}
+
